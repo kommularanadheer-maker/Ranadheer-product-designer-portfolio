@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ranadheer Kommula</title>
-<meta name="claude:search" content="A minimal designer portfolio that scrolls sideways, one screen per section. White page, deep blue panels and a little yellow highlight. The first screen opens with a tea and coffee line, a Brands and Products switch and real project covers. Work grid, about, experience, skills and contact.">
+<meta name="claude:search" content="A minimal designer portfolio that scrolls sideways, one screen per section. White page, deep blue panels and a little yellow highlight. The first screen opens with a tea and coffee line, a Brands and Products switch and real project covers. Work grid, about with a photo, experience, skills and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -118,12 +118,14 @@ h1{font-weight:300;font-size:clamp(46px,6.6vw,112px);line-height:.98;letter-spac
 
 /* about */
 .about{width:100vw;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,6vw,110px);align-items:center}
-.about .lead{font-weight:300;font-size:clamp(28px,3vw,46px);line-height:1.25;letter-spacing:-.03em;max-width:20ch}
+.about .lead{font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.25;letter-spacing:-.03em;max-width:20ch}
 .about p.body{margin-top:22px;color:var(--muted);max-width:46ch;font-size:clamp(16px,1.3vw,18px)}
-.now{display:grid;border-top:1.5px solid var(--ink)}
-.now div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding:clamp(12px,2svh,20px) 0;border-bottom:1px solid var(--line)}
+.now{display:grid;margin-top:clamp(20px,4svh,40px);border-top:1.5px solid var(--ink);max-width:560px}
+.now div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 20px;padding:clamp(8px,1.4svh,14px) 0;border-bottom:1px solid var(--line)}
+.photo{justify-self:center;width:100%;max-width:min(62svh,540px);aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:var(--blue)}
+.photo img{width:100%;height:100%;object-fit:cover}
 .now dt{font-size:13px;font-weight:500;color:var(--muted);padding-top:2px}
-.now dd{font-size:clamp(16px,1.3vw,18px);font-weight:400}
+.now dd{font-size:clamp(15px,1.2vw,17px);font-weight:400}
 
 /* experience and skills: one screen each, heading on the left, content on the right */
 .xp,.skills{width:100vw;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(24px,5vw,90px);align-items:center}
@@ -207,6 +209,8 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   .card{width:auto}
   .about{grid-template-columns:minmax(0,1fr);align-content:start;gap:24px;overflow-y:auto;overscroll-behavior-y:contain;padding-bottom:72px}
   .now div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .about{grid-template-rows:auto auto}
+  .photo{order:-1;justify-self:start;width:220px;height:220px;max-width:100%;aspect-ratio:auto}
   .nav-x{display:none}
   .xp,.skills{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;gap:16px}
   .xp-head h2{font-size:34px}
@@ -309,13 +313,14 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
       <p class="eyebrow">About</p>
       <p class="lead">I'm Ranadheer. I have spent 13 years making brands <span class="mark">look and read right</span>, and I now bring that to product design.</p>
       <p class="body">I have worked with a digital agency, a financial advisory, startups, and real estate, hospitality and healthcare groups.</p>
-    </div>
     <dl class="now">
       <div><dt>Now</dt><dd>Senior Graphic Designer, INDIS Group</dd></div>
       <div><dt>Open to</dt><dd>Full-time product design roles and freelance projects, in India and abroad</dd></div>
       <div><dt>Based in</dt><dd>Hyderabad, India (IST)</dd></div>
       <div><dt>Education</dt><dd>MFA, JNAFAU. UI/UX certificate, IIIT Bangalore</dd></div>
     </dl>
+    </div>
+    <figure class="photo"><img src="photo.jpg" alt="Ranadheer Kommula" width="900" height="900" loading="lazy"></figure>
   </section>
 
   <section class="panel xp" id="experience">
