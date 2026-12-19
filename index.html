@@ -1,401 +1,344 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="brands">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ranadheer Kommula</title>
-<meta name="claude:search" content="A minimal designer portfolio that scrolls sideways, one screen per section. White page, deep blue panels and a little yellow highlight. The first screen opens with a tea and coffee line, a Brands and Products switch and real project covers. Work grid, about with a photo, experience, skills and contact.">
+<meta name="claude:search" content="A light, calm designer portfolio themed on tea and coffee. A Brands and Products switch fills a small cup with tea or coffee and shifts the whole page between chai and coffee tones. Real project covers, a filterable work grid, about with a photo, experience, skills and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
 <style>
-/* DRAFT 4, tea and coffee.
-   Same outline as Draft 3, with less on the page: no AI pictures, no tape, no doodles, no pulsing rings.
-   COLOUR: white paper, blue ink about 30, yellow about 10. TYPE: Geist only. */
-:root{
-  --paper:#FBFAF6; --paper2:#F1EFE8;
-  --ink:#121C3D; --muted:#56607F; --faint:#666E8A;
-  --blue:#1E3FBF;
-  --yellow:#F6C343;
-  --line:rgba(18,28,61,.14);
-  --pad:clamp(20px,5vw,80px);
-  --nav:64px;
-  --sans:"Geist","Helvetica Neue",Arial,sans-serif;
-  color-scheme:light;
-}
+/* Layout and components. Colours, sizes, radii and timing come from tokens.css. */
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html,body{height:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:80px;color-scheme:light}
+body{background:var(--surface);color:var(--text);font-family:var(--font-round);font-size:var(--size-17);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
-.proof :focus-visible,.contact :focus-visible{outline-color:var(--yellow)}
-.panel:focus,.track:focus{outline:none}
-.mark{background:linear-gradient(transparent 60%,var(--yellow) 60%,var(--yellow) 92%,transparent 92%) no-repeat 0 0/100% 100%}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+.deep :focus-visible{outline-color:var(--brew-soft)}
+.wrap{width:min(1240px,100% - 2 * clamp(20px,5vw,64px));margin-inline:auto}
+.eyebrow{font-size:var(--size-14);font-weight:700;color:var(--brew-strong);margin-bottom:var(--space-3)}
+h2{font-size:var(--size-48);font-weight:800;line-height:1.05;letter-spacing:-.025em}
+.lede{margin-top:var(--space-3);color:var(--text-muted);max-width:52ch}
+section{padding-block:var(--space-9)}
 
-/* nav + progress */
-.nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad);background:var(--paper)}
-.brand{font-weight:500;font-size:16px;text-decoration:none;letter-spacing:-.01em}
-.nav ul{display:flex;gap:clamp(14px,3vw,36px);list-style:none}
-.nav button{font-size:14px;font-weight:400;color:var(--muted);min-height:44px}
-.nav button:hover,.nav button[aria-current="true"]{color:var(--blue)}
-.progress{position:fixed;left:var(--pad);right:var(--pad);bottom:22px;height:2px;background:var(--line);z-index:20}
-.progress i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color var(--dur)}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.brand{font-weight:800;font-size:var(--size-17);text-decoration:none;letter-spacing:-.01em}
+.nav ul{display:flex;gap:clamp(12px,2.6vw,32px);list-style:none}
+.nav ul a{font-size:var(--size-15);font-weight:600;color:var(--text-muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.nav ul a:hover{color:var(--brew-strong)}
 
-/* track */
-.track{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
-.track::-webkit-scrollbar{display:none}
-.panel{flex:none;height:100svh;position:relative;padding:calc(var(--nav) + 24px) var(--pad) 64px}
-.eyebrow{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:18px}
-
-/* first screen */
-.intro{width:100vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
-.hook{font-size:clamp(18px,1.6vw,23px);line-height:1.4;letter-spacing:-.01em;max-width:30ch;margin-bottom:clamp(18px,3svh,30px)}
-.hook b{font-weight:500;background:linear-gradient(transparent 60%,var(--yellow) 60%,var(--yellow) 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size .6s cubic-bezier(.6,0,.2,1)}
-.intro[data-mode="brands"] .hook .tea,.intro[data-mode="products"] .hook .coffee{background-size:100% 100%}
-h1{font-weight:300;font-size:clamp(46px,6.6vw,112px);line-height:.98;letter-spacing:-.045em}
-.word{display:inline-block;color:var(--blue);font-weight:400;cursor:pointer;transition:opacity .3s}
-.word.wipe{opacity:0}
-.sub{margin-top:20px;max-width:38ch;color:var(--muted);font-size:clamp(16px,1.3vw,18px)}
-.side{animation:sidein .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes sidein{from{opacity:0;transform:translateY(8px)}}
-.cta{margin-top:14px;font-size:15px;font-weight:500;min-height:44px;color:var(--blue)}
-.cta:hover{text-decoration:underline;text-underline-offset:4px}
-.switch-row{margin-top:clamp(18px,3svh,30px)}
-.switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--blue);border-radius:999px;padding:4px;background:var(--paper)}
-.switch button{position:relative;z-index:1;padding:10px 24px;font-size:15px;font-weight:400;color:var(--blue);border-radius:999px;min-height:44px}
-.switch button[aria-checked="true"]{color:var(--ink);font-weight:500}
-.knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--yellow);transition:transform .5s cubic-bezier(.65,0,.25,1)}
+/* hero */
+.hero{padding-block:clamp(16px,3vw,40px) var(--space-8)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100svh - 68px - 140px)}
+.hook{font-size:var(--size-20);font-weight:500;line-height:1.45;max-width:31ch;margin-bottom:var(--space-5)}
+.hook b{font-weight:800;padding-inline:.12em;margin-inline:-.12em;border-radius:.3em;background:linear-gradient(var(--brew-soft),var(--brew-soft)) no-repeat 0 100%/0% 100%;transition:background-size var(--dur-slow) var(--ease-pour)}
+[data-mode="brands"] .hook .tea,[data-mode="products"] .hook .coffee{background-size:100% 100%}
+h1{font-size:var(--size-display);font-weight:800;line-height:.98;letter-spacing:-.04em}
+.word{color:var(--brew-strong);display:inline-block;cursor:pointer;transition:opacity .25s,transform .25s var(--ease-out)}
+.word.out{opacity:0;transform:translateY(.12em)}
+.sub{margin-top:var(--space-5);color:var(--text-muted);max-width:40ch}
+.side{animation:rise var(--dur) var(--ease-out)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.order{margin-top:var(--space-6);display:flex;align-items:center;gap:var(--space-5);flex-wrap:wrap}
+.switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--switch-border);border-radius:var(--radius-pill);padding:4px;background:var(--surface)}
+.switch button{position:relative;z-index:1;padding:10px 26px;font-size:var(--size-15);font-weight:700;color:var(--brew-strong);border-radius:var(--radius-pill);min-height:44px}
+.switch button[aria-checked="true"]{color:var(--text)}
+.knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:var(--radius-pill);background:var(--switch-knob);transition:transform var(--dur) var(--ease-pour)}
 [data-mode="products"] .knob{transform:translateX(100%)}
+.cup{display:flex;align-items:center;gap:var(--space-3);color:var(--text-muted);font-size:var(--size-14);font-weight:600}
+.cup svg{flex:none;overflow:visible}
+.cup .body{fill:var(--surface);stroke:var(--text);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.cup .liquid{fill:var(--cup-now,var(--cup-liquid));transform-box:fill-box;transform-origin:50% 100%}
+.cup.pour .liquid{animation:pour 1.05s var(--ease-pour)}
+@keyframes pour{0%{transform:scaleY(1)}40%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+.cta{margin-top:var(--space-5);display:inline-flex;align-items:center;gap:var(--space-2);font-weight:700;color:var(--brew-strong);min-height:44px;text-decoration:none}
+.cta:hover{text-decoration:underline;text-underline-offset:5px}
 
-/* real project covers beside the text, one set per mode */
-.reel{position:relative;height:min(66svh,580px)}
-.set{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
-.intro[data-mode="brands"] .set-b,.intro[data-mode="products"] .set-p{opacity:1;visibility:visible;transition:opacity .6s ease}
-.set figure{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper2)}
-.set figure:first-child{grid-row:span 2}
+.reel{position:relative;height:min(64svh,560px)}
+.set{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:var(--space-4);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity var(--dur) ease,transform var(--dur) var(--ease-out),visibility 0s var(--dur)}
+[data-mode="brands"] .set-b,[data-mode="products"] .set-p{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur) ease .15s,transform var(--dur) var(--ease-out) .15s}
+.set figure{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-2)}
+.set figure:first-child{grid-column:1 / -1}
 .set img{width:100%;height:100%;object-fit:cover}
-.set figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:400;line-height:1.2;background:var(--paper);padding:5px 10px;border-radius:999px}
-.scroll-note{position:absolute;right:var(--pad);bottom:40px;font-size:13px;color:var(--faint)}
+.set figure:first-child img{object-position:50% 0}
+.set figcaption{position:absolute;left:12px;bottom:12px;font-size:var(--size-12);font-weight:700;background:var(--surface);padding:5px 12px;border-radius:var(--radius-pill)}
 
-/* proof (blue) */
-.proof{background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center}
-.proof h2{font-weight:300;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.035em;line-height:1.05;max-width:16ch}
-.proof h2 em{font-style:normal;color:var(--yellow)}
-.facts{max-width:1000px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:clamp(28px,5svh,56px)}
-.facts strong{display:block;font-weight:200;font-size:clamp(44px,5vw,84px);letter-spacing:-.05em;line-height:1}
-.facts p{margin-top:8px;color:rgba(255,255,255,.8);font-size:15px;max-width:30ch}
+/* facts band */
+.facts{background:var(--band-bg);padding-block:var(--space-8)}
+.facts h2{font-size:var(--size-32);max-width:22ch}
+.facts h2 em{font-style:normal;color:var(--brew-strong)}
+.facts ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6);margin-top:var(--space-7)}
+.facts strong{display:block;font-size:clamp(40px,4.6vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--brew-deep)}
+.facts p{margin-top:var(--space-2);color:var(--text-muted);font-size:var(--size-15)}
 
-/* work: one screen, every project in one even grid (sizes are fitted by fitGrid() in the script) */
-.work{width:100vw;display:flex;flex-direction:column;gap:clamp(12px,2svh,20px);padding-bottom:52px}
-.work-head{flex:none;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
-.work-head h2{font-weight:300;font-size:clamp(34px,3.6vw,56px);letter-spacing:-.045em;line-height:1}
-.work-head p{margin-top:8px;color:var(--muted);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:400;color:var(--muted);min-height:40px;transition:all .25s}
-.chip:hover{border-color:var(--blue);color:var(--blue)}
+/* work */
+.work-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-5)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.chip{border:2px solid var(--chip-border);border-radius:var(--radius-pill);padding:8px 16px;font-size:var(--size-14);font-weight:700;color:var(--text-muted);min-height:44px;transition:all var(--dur-fast)}
+.chip:hover{border-color:var(--brew);color:var(--brew-strong)}
 .chip sup{font-size:11px;margin-left:4px}
-.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-.grid-wrap{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 8px 8px 2px}
-.strip{display:grid;grid-template-columns:repeat(var(--cols,6),var(--cw,180px));gap:12px 16px;align-content:start;transition:opacity .2s}
-.strip.fading{opacity:0}
-.strip[data-first="brands"] [data-cat="ux"]{order:1}
-.card{display:flex;flex-direction:column;gap:8px;text-align:left;position:relative;text-decoration:none;color:inherit;width:var(--cw,180px)}
+.chip[aria-pressed="true"]{background:var(--chip-active-bg);border-color:var(--chip-active-bg);color:var(--chip-active-text)}
+.grid{margin-top:var(--space-6);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:var(--space-6) var(--space-5);transition:opacity var(--dur-fast)}
+.grid.fading{opacity:0}
+.grid[data-first="brands"] [data-cat="ux"]{order:1}
+.card{display:flex;flex-direction:column;gap:var(--space-3);text-align:left;text-decoration:none;color:inherit}
 .card[hidden]{display:none}
-.cover{display:block;position:relative;width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper2);transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.cover{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--card-radius);overflow:hidden;border:2px solid var(--card-border);background:var(--surface-2);transition:transform var(--dur) var(--ease-out),border-color var(--dur-fast)}
 .cover img{width:100%;height:100%;object-fit:cover}
-.card:hover .cover,.card:focus-visible .cover{transform:translateY(-3px);border-color:var(--blue)}
-.ph,.broken{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;padding:10px;background:var(--paper2);color:var(--muted);font-size:12px}
-.ph span,.broken strong{font-weight:400;font-size:14px;color:var(--blue);line-height:1.15}
-.meta{display:flex;flex-direction:column;gap:1px;max-width:100%}
-.meta .t{display:block;font-weight:400;font-size:13.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta small{font-size:12px;line-height:1.35;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.flags{position:absolute;left:6px;right:6px;bottom:6px;display:flex;flex-wrap:wrap;gap:4px;z-index:2}
-.flag{font-size:11px;font-weight:500;line-height:1.2;white-space:nowrap;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--blue);border:1px solid var(--blue)}
-.flag.cs{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
-.work-note{flex:none;font-size:12px;color:var(--faint)}
+.card:hover .cover,.card:focus-visible .cover{transform:translateY(-4px);border-color:var(--card-hover-border)}
+.ph,.broken{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;padding:12px;background:var(--surface-2);color:var(--text-muted);font-size:var(--size-12)}
+.ph span,.broken strong{font-size:var(--size-14);font-weight:700;color:var(--brew-strong)}
+.flags{position:absolute;left:8px;bottom:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px}
+.flag{font-size:var(--size-12);font-weight:700;line-height:1.2;padding:4px 9px;border-radius:var(--radius-pill);background:var(--surface);color:var(--text)}
+.flag.cs{background:var(--flag-bg)}
+.meta .t{display:block;font-weight:700;font-size:var(--size-15);line-height:1.35}
+.meta small{font-size:var(--size-14);color:var(--text-faint)}
+.work-note{margin-top:var(--space-6);font-size:var(--size-14);color:var(--text-faint)}
 
 /* about */
-.about{width:100vw;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,6vw,110px);align-items:center}
-.about .lead{font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.25;letter-spacing:-.03em;max-width:20ch}
-.about p.body{margin-top:22px;color:var(--muted);max-width:46ch;font-size:clamp(16px,1.3vw,18px)}
-.now{display:grid;margin-top:clamp(20px,4svh,40px);border-top:1.5px solid var(--ink);max-width:560px}
-.now div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 20px;padding:clamp(8px,1.4svh,14px) 0;border-bottom:1px solid var(--line)}
-.photo{justify-self:center;width:100%;max-width:min(62svh,540px);aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:var(--blue)}
-.photo img{width:100%;height:100%;object-fit:cover}
-.now dt{font-size:13px;font-weight:500;color:var(--muted);padding-top:2px}
-.now dd{font-size:clamp(15px,1.2vw,17px);font-weight:400}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.photo{position:relative;aspect-ratio:5/6;border-radius:var(--radius-lg);background:var(--photo-backdrop);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.photo img{width:92%;height:auto;max-height:100%;object-fit:contain;object-position:bottom}
+.about .lead{font-size:var(--size-32);font-weight:700;line-height:1.25;letter-spacing:-.02em;max-width:22ch}
+.about .body{margin-top:var(--space-4);color:var(--text-muted);max-width:50ch}
+.now{margin-top:var(--space-6);border-top:2px solid var(--text)}
+.now div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px var(--space-5);padding-block:var(--space-3);border-bottom:1px solid var(--line)}
+.now dt{font-size:var(--size-14);font-weight:700;color:var(--brew-strong);padding-top:2px}
+.now dd{font-weight:600}
 
-/* experience and skills: one screen each, heading on the left, content on the right */
-.xp,.skills{width:100vw;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(24px,5vw,90px);align-items:center}
-.xp-head h2{font-weight:300;font-size:clamp(36px,4vw,64px);letter-spacing:-.045em;line-height:1}
-.xp-head p:not(.eyebrow){margin-top:16px;color:var(--muted);font-size:clamp(15px,1.2vw,17px);max-width:30ch}
-.scrolly{max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.jobs{list-style:none}
-.jobs li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:clamp(10px,1.6svh,18px) 0;border-bottom:1px solid var(--line)}
-.jobs li:first-child{border-top:1.5px solid var(--ink)}
-.when{font-size:13px;font-weight:500;color:var(--muted);padding-top:3px}
-.jobs h3{font-weight:400;font-size:clamp(17px,1.4vw,21px);letter-spacing:-.015em;line-height:1.25}
-.jobs .org{color:var(--blue);font-weight:400;font-size:15px}
-.jobs p:not(.org){margin-top:4px;color:var(--muted);font-size:14.5px;line-height:1.5;max-width:62ch}
-.skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.4svh,36px) clamp(24px,3vw,48px)}
-.sg h3{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:12px;padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
-.sg ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.sg li{font-size:14px;font-weight:400;color:var(--blue);border:1px solid rgba(30,63,191,.35);border-radius:999px;padding:6px 12px;line-height:1.3}
-.sg.tools li{background:var(--blue);border-color:var(--blue);color:#fff}
+/* experience */
+.xp{background:var(--band-bg)}
+.split{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.jobs{list-style:none;border-top:2px solid var(--text)}
+.jobs li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px var(--space-5);padding-block:var(--space-5);border-bottom:1px solid var(--line)}
+.when{font-size:var(--size-14);font-weight:700;color:var(--text-muted);padding-top:3px}
+.jobs h3{font-size:var(--size-20);font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.jobs .org{color:var(--brew-strong);font-weight:700}
+.jobs p:not(.org){margin-top:var(--space-1);color:var(--text-muted);font-size:var(--size-15);max-width:62ch}
 
-/* contact (blue) */
-.contact{background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center}
-.contact .eyebrow{color:rgba(255,255,255,.8)}
-.contact h2{font-weight:300;font-size:clamp(44px,6vw,100px);letter-spacing:-.045em;line-height:1;max-width:12ch}
-.contact h2 em{font-style:normal;color:var(--yellow)}
-.mail{display:inline-block;margin-top:36px;font-weight:300;font-size:clamp(22px,2.8vw,42px);letter-spacing:-.025em;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.4);padding-bottom:4px;align-self:flex-start;word-break:break-all}
-.mail:hover{border-color:var(--yellow)}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.btn{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:12px 22px;font-size:15px;font-weight:400;text-decoration:none;min-height:44px;transition:background .25s,color .25s}
-.btn:hover{background:#fff;color:var(--blue)}
-.btn.y{background:var(--yellow);border-color:var(--yellow);color:var(--ink);font-weight:500}
-.foot{position:absolute;left:clamp(24px,6vw,110px);right:clamp(24px,6vw,110px);bottom:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.85)}
-.foot button{min-height:44px}
-/* blue panels sit on the page like cards: the nav and progress bar stay on paper */
-.proof,.contact{width:calc(100vw - 2 * var(--pad));margin:var(--nav) var(--pad) 0;height:calc(100svh - var(--nav) - 48px);padding:clamp(24px,5svh,56px) clamp(24px,6vw,110px);border-radius:4px}
+/* skills */
+.skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-7) var(--space-6)}
+.sg h3{font-size:var(--size-14);font-weight:800;color:var(--brew-strong);margin-bottom:var(--space-3);padding-bottom:var(--space-2);border-bottom:2px solid var(--text)}
+.sg ul{list-style:none;display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.sg li{font-size:var(--size-14);font-weight:600;border:2px solid var(--line);border-radius:var(--radius-pill);padding:6px 14px}
+.sg.tools li{background:var(--brew-soft);border-color:var(--brew-soft)}
+
+/* contact */
+.deep{background:var(--deep-bg);color:var(--text-on-deep)}
+.deep .eyebrow{color:var(--brew-soft)}
+.contact h2{font-size:clamp(40px,6vw,88px);max-width:13ch}
+.contact h2 em{font-style:normal;color:var(--brew-soft)}
+.mail{display:inline-block;margin-top:var(--space-6);font-size:clamp(20px,2.6vw,36px);font-weight:700;text-decoration:none;border-bottom:2px solid color-mix(in srgb,var(--text-on-deep) 40%,transparent);word-break:break-all}
+.mail:hover{border-color:var(--brew-soft)}
+.links{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+.btn{display:inline-flex;align-items:center;gap:var(--space-2);border:2px solid color-mix(in srgb,var(--text-on-deep) 50%,transparent);border-radius:var(--radius-pill);padding:11px 22px;font-size:var(--size-15);font-weight:700;text-decoration:none;min-height:44px;transition:background var(--dur-fast),color var(--dur-fast)}
+.btn:hover{background:var(--text-on-deep);color:var(--brew-deep)}
+.btn.fill{background:var(--brew-soft);border-color:var(--brew-soft);color:var(--text)}
+footer{background:var(--deep-bg);color:color-mix(in srgb,var(--text-on-deep) 80%,transparent);font-size:var(--size-14);padding-block:var(--space-5) var(--space-6);border-top:1px solid color-mix(in srgb,var(--text-on-deep) 15%,transparent)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}
+footer a:hover{text-decoration:underline}
 
 /* gallery */
-dialog{border:1px solid var(--line);padding:0;background:var(--paper);color:var(--ink);width:min(1000px,calc(100vw - 32px));max-height:calc(100svh - 32px);border-radius:6px;margin:auto;box-shadow:0 24px 60px rgba(18,28,61,.25)}
-dialog::backdrop{background:rgba(18,28,61,.45)}
-dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
-@keyframes pop{from{opacity:0;transform:translateY(14px)}}
-.dlg-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(16px,3vw,28px);background:var(--paper);border-bottom:1px solid var(--line)}
-.dlg-head h3{font-weight:300;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em;line-height:1.1}
-.dlg-head small{color:var(--muted);font-size:13px}
-.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);font-size:20px;flex:none}
-.x:hover{background:var(--ink);color:var(--paper)}
-.dlg-body{padding:clamp(16px,3vw,28px);display:grid;gap:14px}
-.shot{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;min-height:220px;background:var(--paper2)}
+dialog{border:0;padding:0;background:var(--surface);color:var(--text);width:min(980px,calc(100vw - 32px));max-height:calc(100svh - 32px);border-radius:var(--radius-lg);margin:auto;box-shadow:0 30px 80px rgba(43,30,22,.3)}
+dialog::backdrop{background:rgba(43,30,22,.45)}
+dialog[open]{animation:rise var(--dur) var(--ease-out)}
+.dlg-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-5);background:var(--surface);border-bottom:1px solid var(--line)}
+.dlg-head h3{font-size:clamp(20px,2.2vw,28px);font-weight:800;line-height:1.15}
+.dlg-head small{color:var(--text-muted);font-size:var(--size-14)}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--text);font-size:20px;flex:none}
+.x:hover{background:var(--text);color:var(--surface)}
+.dlg-body{padding:var(--space-5);display:grid;gap:var(--space-4)}
+.shot{position:relative;border-radius:var(--radius-md);overflow:hidden;min-height:220px;background:var(--surface-2)}
 .shot img{width:100%}
 .shot .ph,.shot .broken{position:relative;aspect-ratio:16/10}
-.dlg-foot{padding:0 clamp(16px,3vw,28px) clamp(16px,3vw,28px);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}
-.dlg-foot .btn{border-color:var(--blue);background:var(--blue);color:#fff}
+.dlg-foot{padding:0 var(--space-5) var(--space-5);display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap;color:var(--text-muted);font-size:var(--size-14)}
+.dlg-foot .btn{background:var(--brew-deep);border-color:var(--brew-deep);color:var(--text-on-deep)}
 
-@media (max-width:760px){
-  :root{--nav:56px}
-  body{font-size:16px}
-  .nav ul{gap:16px}
-  .brand{font-size:15px}
-  .track{scroll-snap-type:x mandatory}
-  .panel{width:100vw;padding:calc(var(--nav) + 12px) 20px 56px;scroll-snap-align:start}
-  .intro{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;gap:16px;padding-bottom:64px}
-  .eyebrow{margin-bottom:10px}
-  .hook{font-size:17px;margin-bottom:12px}
-  h1{font-size:clamp(42px,12vw,58px)}
-  .sub{margin-top:10px;font-size:15px}
-  .cta{margin-top:4px}
-  .switch-row{margin-top:10px}
-  .reel{height:100%;min-height:140px}
-  .set{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
-  .set figure:not(:first-child){display:none}
-  .set figure:first-child{grid-row:auto}
-  .scroll-note{display:none}
-  .proof{justify-content:flex-start;overflow-y:auto}
-  .proof h2{font-size:28px}
-  .facts{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:22px}
-  .facts strong{font-size:36px}
-  .facts p{margin-top:4px;font-size:14px}
-  .work{padding:calc(var(--nav) + 8px) 20px 44px;gap:12px}
-  .chips{gap:6px}
-  .chip{padding:6px 11px;font-size:13px;min-height:36px}
-  .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
-  .card{width:auto}
-  .about{grid-template-columns:minmax(0,1fr);align-content:start;gap:24px;overflow-y:auto;overscroll-behavior-y:contain;padding-bottom:72px}
-  .now div{grid-template-columns:minmax(0,1fr);gap:2px}
-  .about{grid-template-rows:auto auto}
-  .photo{order:-1;justify-self:start;width:220px;height:220px;max-width:100%;aspect-ratio:auto}
-  .nav-x{display:none}
-  .xp,.skills{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;gap:16px}
-  .xp-head h2{font-size:34px}
-  .xp-head p:not(.eyebrow){margin-top:8px}
-  .jobs li{grid-template-columns:minmax(0,1fr);gap:2px}
-  .skill-groups{grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:8px}
-  .sg li{font-size:13px;padding:5px 10px}
-  .proof,.contact{width:calc(100vw - 24px);margin-left:12px;margin-right:12px;padding:24px 20px 64px;scroll-snap-align:center}
-  .contact .foot{bottom:16px;left:20px;right:20px}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
+  .reel{height:auto;aspect-ratio:4/3}
+  .facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about .wrap,.split{grid-template-columns:minmax(0,1fr)}
+  .photo{max-width:380px;width:100%}
+  .skill-groups{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-height:640px) and (min-width:761px){
-  .facts{gap:18px 40px}.facts strong{font-size:44px}
-  .sub{display:none}
+@media (max-width:600px){
+  body{font-size:16px}
+  .nav ul{gap:14px}
+  .nav .hide-s{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5) var(--space-3)}
+  .meta .t{font-size:var(--size-14)}
+  .jobs li,.now div{grid-template-columns:minmax(0,1fr)}
+  .order{gap:var(--space-4)}
+  .reel{aspect-ratio:1/1}
+  .set{gap:var(--space-2)}
+  .set figcaption{font-size:11px;left:8px;bottom:8px;padding:3px 9px}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.001ms!important;transition-delay:0s!important}
 }
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <a class="brand" href="#" id="home">Ranadheer Kommula</a>
-  <ul>
-    <li><button data-go="work">Work</button></li>
-    <li><button data-go="about">About</button></li>
-    <li class="nav-x"><button data-go="experience">Experience</button></li>
-    <li class="nav-x"><button data-go="skills">Skills</button></li>
-    <li><button data-go="contact">Contact</button></li>
-  </ul>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Ranadheer Kommula</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li class="hide-s"><a href="#experience">Experience</a></li>
+      <li class="hide-s"><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </nav>
-<div class="progress" aria-hidden="true"><i id="bar"></i></div>
 
-<main class="track" id="track" tabindex="0" aria-label="Portfolio, scrolls sideways">
-
-  <section class="panel intro" id="intro" data-mode="brands">
-    <div>
-      <p class="eyebrow" data-b="Brand and graphic design, Hyderabad" data-p="Product and UX design, Hyderabad">Brand and graphic design, Hyderabad</p>
-      <p class="hook">I'm a <b class="tea">tea</b> lover. After 13 years of graphic design, I'm developing a taste for <b class="coffee">coffee</b>.</p>
-      <h1>Designer for<br><span class="word" id="word">brands</span>.</h1>
-      <div class="sides" aria-live="polite">
-        <div class="side" data-side="brands">
-          <p class="sub">Logos, identity systems, brochures, outdoor and social campaigns for real estate, healthcare, hospitality and finance.</p>
-          <button class="cta" type="button" data-jump="all">See the brand work <span aria-hidden="true">&rarr;</span></button>
-        </div>
-        <div class="side" data-side="products" hidden>
-          <p class="sub">Apps and dashboards, from research and user flows to wireframes and final screens. UI/UX certificate from IIIT Bangalore.</p>
-          <button class="cta" type="button" data-jump="ux">See the product case studies <span aria-hidden="true">&rarr;</span></button>
-        </div>
-      </div>
-      <div class="switch-row">
-        <div class="switch" id="switch" role="radiogroup" aria-label="Show work for">
-          <span class="knob" aria-hidden="true"></span>
-          <button role="radio" aria-checked="true" tabindex="0" data-mode="brands">Brands</button>
-          <button role="radio" aria-checked="false" tabindex="-1" data-mode="products">Products</button>
-        </div>
-      </div>
-    </div>
-    <div class="reel">
-      <div class="set set-b">
-        <figure><img src="covers/64d6e7256131315.Y3JvcCwyNDI0LDE4OTYsMCww.jpg" alt="Meenakshi Endocrine and Pediatric brand identity" fetchpriority="high"><figcaption>Meenakshi, identity</figcaption></figure>
-        <figure><img src="covers/07913f143715801.Y3JvcCw4MDgsNjMyLDAsMA.jpg" alt="Indis visual identity manual"><figcaption>Indis, identity manual</figcaption></figure>
-        <figure><img src="covers/470c86140154737.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg" alt="One City coffee table book"><figcaption>One City, coffee table book</figcaption></figure>
-      </div>
-      <div class="set set-p">
-        <figure><img src="covers/133bbe254609365.Y3JvcCwxNjE2LDEyNjQsMCww.jpg" alt="Zepto quick shopping lists case study screens" loading="lazy"><figcaption>Zepto, shopping lists</figcaption></figure>
-        <figure><img src="covers/a9c56d253116207.Y3JvcCwxNjE2LDEyNjQsMCww.jpg" alt="Airbnb travel packages case study screens" loading="lazy"><figcaption>Airbnb, travel packages</figcaption></figure>
-        <figure><img src="covers/7f7f69239337943.Y3JvcCwxNDAwLDEwOTUsMCww.jpg" alt="Hospital admin dashboard screens" loading="lazy"><figcaption>Hospital dashboard</figcaption></figure>
-      </div>
-    </div>
-    <p class="scroll-note">Scroll sideways &rarr;</p>
-  </section>
-
-  <section class="panel proof" aria-label="Background">
-    <h2>Brand work across <em>six industries</em>, now applied to products.</h2>
-    <div class="facts">
-      <div><strong>13+</strong><p>Years as a graphic designer</p></div>
-      <div><strong>6</strong><p>Industries: digital agency, financial advisory, startups, real estate, hospitality and healthcare</p></div>
-      <div><strong>MFA</strong><p>Jawaharlal Nehru Architecture and Fine Arts University (JNAFAU)</p></div>
-      <div><strong>UI/UX</strong><p>Certificate, IIIT Bangalore</p></div>
-    </div>
-  </section>
-
-  <section class="panel work" id="work">
-    <div class="work-head">
+<main id="top">
+  <header class="hero">
+    <div class="wrap">
       <div>
-        <h2>Selected work</h2>
-        <p id="work-intro" aria-live="polite"></p>
+        <p class="eyebrow" data-b="Brand and graphic design, Hyderabad" data-p="Product and UX design, Hyderabad">Brand and graphic design, Hyderabad</p>
+        <p class="hook">I'm a <b class="tea">tea</b> lover. After 13 years of graphic design, I'm developing a taste for <b class="coffee">coffee</b>.</p>
+        <h1>Designer for<br><span class="word" id="word">brands</span>.</h1>
+        <div aria-live="polite">
+          <div class="side" data-side="brands">
+            <p class="sub">Logos, identity systems, brochures, outdoor and social campaigns for real estate, healthcare, hospitality and finance.</p>
+          </div>
+          <div class="side" data-side="products" hidden>
+            <p class="sub">Apps and dashboards, from research and user flows to wireframes and final screens. UI/UX certificate from IIIT Bangalore.</p>
+          </div>
+        </div>
+        <div class="order">
+          <div class="switch" id="switch" role="radiogroup" aria-label="Show work for">
+            <span class="knob" aria-hidden="true"></span>
+            <button role="radio" aria-checked="true" tabindex="0" data-mode="brands">Brands</button>
+            <button role="radio" aria-checked="false" tabindex="-1" data-mode="products">Products</button>
+          </div>
+          <div class="cup" id="cup">
+            <svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true">
+              <defs><clipPath id="inside"><path d="M7 9h26v13c0 8-5.5 13-13 13S7 30 7 22z"/></clipPath></defs>
+              <path class="body" d="M33 14h3.5a5.5 5.5 0 0 1 0 11H32"/>
+              <path class="body" d="M5 7h30v15c0 9.4-6.7 15-15 15S5 31.4 5 22z"/>
+              <g clip-path="url(#inside)"><rect class="liquid" x="5" y="12" width="30" height="26"/></g>
+            </svg>
+            <span id="cup-label" data-b="Tea, for brands" data-p="Coffee, for products">Tea, for brands</span>
+          </div>
+        </div>
+        <a class="cta" href="#work" data-b="See the brand work" data-p="See the product case studies">See the brand work</a>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Filter work"></div>
+      <div class="reel">
+        <div class="set set-b">
+          <figure><img src="covers/64d6e7256131315.Y3JvcCwyNDI0LDE4OTYsMCww.jpg" alt="Meenakshi Endocrine and Pediatric brand identity" fetchpriority="high"><figcaption>Meenakshi, identity</figcaption></figure>
+          <figure><img src="covers/07913f143715801.Y3JvcCw4MDgsNjMyLDAsMA.jpg" alt="Indis visual identity manual"><figcaption>Indis, identity manual</figcaption></figure>
+          <figure><img src="covers/470c86140154737.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg" alt="One City coffee table book"><figcaption>One City, coffee table book</figcaption></figure>
+        </div>
+        <div class="set set-p">
+          <figure><img src="covers/133bbe254609365.Y3JvcCwxNjE2LDEyNjQsMCww.jpg" alt="Zepto quick shopping lists case study" loading="lazy"><figcaption>Zepto, shopping lists</figcaption></figure>
+          <figure><img src="covers/a9c56d253116207.Y3JvcCwxNjE2LDEyNjQsMCww.jpg" alt="Airbnb travel packages case study" loading="lazy"><figcaption>Airbnb, travel packages</figcaption></figure>
+          <figure><img src="covers/7f7f69239337943.Y3JvcCwxNDAwLDEwOTUsMCww.jpg" alt="Hospital admin dashboard" loading="lazy"><figcaption>Hospital dashboard</figcaption></figure>
+        </div>
+      </div>
     </div>
-    <div class="grid-wrap scrolly" id="grid-wrap">
-      <div class="strip" id="strip" data-first="brands"></div>
-    </div>
-    <p class="work-note">Product case studies are self-initiated concepts and are not affiliated with the brands shown.</p>
-  </section>
+  </header>
 
-  <section class="panel about" id="about">
-    <div>
-      <p class="eyebrow">About</p>
-      <p class="lead">I'm Ranadheer. I have spent 13 years making brands <span class="mark">look and read right</span>, and I now bring that to product design.</p>
-      <p class="body">I have worked with a digital agency, a financial advisory, startups, and real estate, hospitality and healthcare groups.</p>
-    <dl class="now">
-      <div><dt>Now</dt><dd>Senior Graphic Designer, INDIS Group</dd></div>
-      <div><dt>Open to</dt><dd>Full-time product design roles and freelance projects, in India and abroad</dd></div>
-      <div><dt>Based in</dt><dd>Hyderabad, India (IST)</dd></div>
-      <div><dt>Education</dt><dd>MFA, JNAFAU. UI/UX certificate, IIIT Bangalore</dd></div>
-    </dl>
-    </div>
-    <figure class="photo"><img src="photo.jpg" alt="Ranadheer Kommula" width="900" height="900" loading="lazy"></figure>
-  </section>
-
-  <section class="panel xp" id="experience">
-    <div class="xp-head">
-      <p class="eyebrow">Experience</p>
-      <h2>Where I have worked</h2>
-      <p>13 years in brand and graphic design, all in Hyderabad.</p>
-    </div>
-    <ol class="jobs scrolly">
-      <li>
-        <span class="when">Apr 2022 – Present</span>
-        <div><h3>Senior Graphic Designer</h3><p class="org">INDIS Group</p>
-        <p>Brand identity and marketing material for real estate, healthcare, warehousing and hospitality. Led the brand relaunch across MedOne Hospitals, Genet Warehousing &amp; Logistics and Mandara Resorts.</p></div>
-      </li>
-      <li>
-        <span class="when">Feb 2016 – Apr 2022</span>
-        <div><h3>Graphic Designer</h3><p class="org">Incor</p>
-        <p>Brochures, mailers, ads and social media for real estate campaigns. Led the Incor brand identity relaunch.</p></div>
-      </li>
-      <li>
-        <span class="when">Jun 2015 – Feb 2016</span>
-        <div><h3>Graphic Designer</h3><p class="org">Arthayantra</p>
-        <p>Rebrand of a fintech platform: infographics, landing page assets and social graphics.</p></div>
-      </li>
-      <li>
-        <span class="when">Dec 2013 – Jun 2015</span>
-        <div><h3>Graphic Designer</h3><p class="org">Viktor Films</p>
-        <p>Pitch decks, proposals and brand material for film production clients.</p></div>
-      </li>
-      <li>
-        <span class="when">Jun 2013 – Dec 2013</span>
-        <div><h3>Graphic Designer</h3><p class="org">Half Full Creatives</p>
-        <p>Social media content for food and lifestyle brands.</p></div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="panel skills" id="skills">
-    <div class="xp-head">
-      <p class="eyebrow">Skills</p>
-      <h2>What I work with</h2>
-    </div>
-    <div class="skill-groups scrolly">
-      <div class="sg tools">
-        <h3>Design tools</h3>
-        <ul><li>Figma</li><li>Adobe Illustrator</li><li>Adobe Photoshop</li><li>Adobe InDesign</li><li>Adobe Lightroom</li><li>Microsoft PowerPoint</li></ul>
-      </div>
-      <div class="sg">
-        <h3>Design disciplines</h3>
-        <ul><li>Brand identity</li><li>Logo design</li><li>Typography</li><li>Layout design</li><li>Print design</li><li>Outdoor media</li><li>Infographics</li><li>Presentation decks</li><li>White paper and proposal layout</li><li>Social media creatives</li><li>Email templates</li><li>Marketing collateral</li></ul>
-      </div>
-      <div class="sg">
-        <h3>UX and product design</h3>
-        <ul><li>User research</li><li>Personas</li><li>User flows</li><li>Wireframing</li><li>Prototyping</li><li>Usability testing</li><li>Information architecture</li><li>Interaction design</li></ul>
-      </div>
-      <div class="sg">
-        <h3>Soft skills</h3>
-        <ul><li>Cross-functional collaboration</li><li>Vendor management</li><li>Creative direction</li><li>Project prioritisation</li><li>Deadline management</li></ul>
-      </div>
+  <section class="facts" aria-label="Background">
+    <div class="wrap">
+      <h2>Brand work across <em>six industries</em>, now applied to products.</h2>
+      <ul>
+        <li><strong>13+</strong><p>Years as a graphic designer</p></li>
+        <li><strong>6</strong><p>Industries: digital agency, financial advisory, startups, real estate, hospitality and healthcare</p></li>
+        <li><strong>MFA</strong><p>Jawaharlal Nehru Architecture and Fine Arts University (JNAFAU)</p></li>
+        <li><strong>UI/UX</strong><p>Certificate, IIIT Bangalore</p></li>
+      </ul>
     </div>
   </section>
 
-  <section class="panel contact" id="contact">
-    <p class="eyebrow">Contact</p>
-    <h2>Have a role or a project? <em>Write to me.</em></h2>
-    <a class="mail" href="mailto:kommula.ranadheer@gmail.com">kommula.ranadheer@gmail.com</a>
-    <div class="links">
-      <button class="btn" id="copy" type="button" aria-live="polite">Copy email</button>
-      <a class="btn y" id="wa" href="#" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">&#8599;</span></a>
-      <a class="btn" href="https://www.linkedin.com/in/ranadheerkommula" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
-      <a class="btn" href="https://www.behance.net/KommulaRanadheer" target="_blank" rel="noopener">Behance <span aria-hidden="true">&#8599;</span></a>
+  <section id="work">
+    <div class="wrap">
+      <div class="work-head">
+        <div>
+          <p class="eyebrow">Work</p>
+          <h2>Selected work</h2>
+          <p class="lede" id="work-intro" aria-live="polite"></p>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filter work"></div>
+      </div>
+      <div class="grid" id="grid" data-first="brands"></div>
+      <p class="work-note">Product case studies are self-initiated concepts and are not affiliated with the brands shown.</p>
     </div>
-    <div class="foot"><span>&copy; 2026 Ranadheer Kommula. Hyderabad, India.</span><button id="back" style="color:inherit">Back to start &larr;</button></div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <figure class="photo"><img src="photo-cut.webp" alt="Ranadheer Kommula" width="749" height="880" loading="lazy"></figure>
+      <div>
+        <p class="eyebrow">About</p>
+        <p class="lead">I'm Ranadheer. I have spent 13 years making brands look and read right, and I now bring that to product design.</p>
+        <p class="body">I have worked with a digital agency, a financial advisory, startups, and real estate, hospitality and healthcare groups.</p>
+        <dl class="now">
+          <div><dt>Now</dt><dd>Senior Graphic Designer, INDIS Group</dd></div>
+          <div><dt>Open to</dt><dd>Full-time product design roles and freelance projects, in India and abroad</dd></div>
+          <div><dt>Based in</dt><dd>Hyderabad, India (IST)</dd></div>
+          <div><dt>Education</dt><dd>MFA, JNAFAU. UI/UX certificate, IIIT Bangalore</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="xp" id="experience">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Experience</p>
+        <h2>Where I have worked</h2>
+        <p class="lede">13 years in brand and graphic design, all in Hyderabad.</p>
+      </div>
+      <ol class="jobs">
+        <li><span class="when">Apr 2022 – Present</span><div><h3>Senior Graphic Designer</h3><p class="org">INDIS Group</p><p>Brand identity and marketing material for real estate, healthcare, warehousing and hospitality. Led the brand relaunch across MedOne Hospitals, Genet Warehousing &amp; Logistics and Mandara Resorts.</p></div></li>
+        <li><span class="when">Feb 2016 – Apr 2022</span><div><h3>Graphic Designer</h3><p class="org">Incor</p><p>Brochures, mailers, ads and social media for real estate campaigns. Led the Incor brand identity relaunch.</p></div></li>
+        <li><span class="when">Jun 2015 – Feb 2016</span><div><h3>Graphic Designer</h3><p class="org">Arthayantra</p><p>Rebrand of a fintech platform: infographics, landing page assets and social graphics.</p></div></li>
+        <li><span class="when">Dec 2013 – Jun 2015</span><div><h3>Graphic Designer</h3><p class="org">Viktor Films</p><p>Pitch decks, proposals and brand material for film production clients.</p></div></li>
+        <li><span class="when">Jun 2013 – Dec 2013</span><div><h3>Graphic Designer</h3><p class="org">Half Full Creatives</p><p>Social media content for food and lifestyle brands.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Skills</p>
+        <h2>What I work with</h2>
+      </div>
+      <div class="skill-groups" id="skill-groups"></div>
+    </div>
+  </section>
+
+  <section class="contact deep" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>Have a role or a project? <em>Write to me.</em></h2>
+      <a class="mail" href="mailto:kommula.ranadheer@gmail.com">kommula.ranadheer@gmail.com</a>
+      <div class="links">
+        <button class="btn" id="copy" type="button" aria-live="polite">Copy email</button>
+        <a class="btn fill" id="wa" href="#" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/ranadheerkommula" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn" href="https://www.behance.net/KommulaRanadheer" target="_blank" rel="noopener">Behance <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
   </section>
 </main>
+<footer>
+  <div class="wrap"><span>&copy; 2026 Ranadheer Kommula. Hyderabad, India.</span><a href="#top">Back to top &uarr;</a></div>
+</footer>
 
 <dialog id="gal" aria-labelledby="gal-title">
   <div class="dlg-head">
@@ -411,46 +354,52 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 
 <script>
 {
-/* PROJECTS: same list as Draft 3. cat: ux | branding | outdoor | collateral | social */
 const BEHANCE = "https://www.behance.net/KommulaRanadheer";
 /* set to true once zepto.html, airbnb.html, nykaa.html and hospital-dashboard.html exist */
 const PAGES_READY = false;
-const IMG = f => "covers/" + f.replace(/\.[^.]+$/, "") + ".jpg";
+const IMG = f => "covers/" + f + ".jpg";
 const BE = p => "https://www.behance.net/gallery/" + p;
+/* cat: ux | branding | collateral | outdoor | social */
 const PROJECTS = [
-  {title:"Zepto: quick shopping lists", cat:"ux", page:"zepto.html", concept:true, cover:IMG("133bbe254609365.Y3JvcCwxNjE2LDEyNjQsMCww.png"), behance:BE("254609365/Zepto-Quick-Shopping-Lists-UX-Design-Case-Study")},
-  {title:"Airbnb: personalised travel packages", cat:"ux", page:"airbnb.html", concept:true, cover:IMG("a9c56d253116207.Y3JvcCwxNjE2LDEyNjQsMCww.png"), behance:BE("253116207/Airbnb-Personalized-Travel-Packages-UX-Case-Study")},
-  {title:"Nykaa: curated vs personalised beauty bundles", cat:"ux", page:"nykaa.html", concept:true, cover:IMG("5d3ab7250642561.Y3JvcCwxMTAxLDg2MSwxNDksMA.jpg"), behance:BE("250642561/Curated-Vs-Personalised-Beauty-Bundles-at-Nykaa")},
-  {title:"Hospital admin dashboard", cat:"ux", page:"hospital-dashboard.html", concept:true, cover:IMG("7f7f69239337943.Y3JvcCwxNDAwLDEwOTUsMCww.jpg"), behance:BE("239337943/Hospital-Admin-Dashboard")},
-  {title:"Sports enthusiast communities app", cat:"ux", concept:true, cover:IMG("50f0af184831275.Y3JvcCwyODQ2LDIyMjYsMCww.jpg"), behance:BE("184831275/Sports-Enthusiast-Communities-App-Case-Study")},
-  {title:"User research: car rentals", cat:"ux", concept:true, cover:IMG("42180d213025233.Y3JvcCw1ODMzLDQ1NjIsMCww.jpg"), behance:BE("213025233/User-Research-(Car-Rentals)")},
-  {title:"Meenakshi Endocrine & Pediatric identity", cat:"branding", cover:IMG("64d6e7256131315.Y3JvcCwyNDI0LDE4OTYsMCww.png"), behance:BE("256131315/Meenakshi-Endocrine-Pediatric-Brand-Identity-System")},
-  {title:"Viva City logo", cat:"branding", cover:IMG("12dda7142552093.Y3JvcCwxNDAwLDEwOTUsMCw1Nzg.png"), behance:BE("142552093/VIVA-CITY-logo")},
-  {title:"D-Cross logo", cat:"branding", cover:IMG("5e5413106063323.Y3JvcCw5NTYsNzQ4LDIxLDA.jpg"), behance:BE("106063323/D-Cross")},
-  {title:"Indis visual identity manual", cat:"branding", cover:IMG("07913f143715801.Y3JvcCw4MDgsNjMyLDAsMA.jpg"), behance:BE("143715801/indis-(Visual-Identity-Manual)")},
-  {title:"Indis corporate", cat:"branding", cover:IMG("a20a56142560869.Y3JvcCw5NTgsNzUwLDIxLDA.jpg"), behance:BE("142560869/Indis-Corporate")},
-  {title:"VB City logo", cat:"branding", cover:IMG("6adef4142550473.Y3JvcCwxNDAwLDEwOTUsMCw1Nzg.png"), behance:BE("142550473/VB-CITY-logo")},
-  {title:"Aaswada logo", cat:"branding", cover:IMG("a447fe106066151.Y3JvcCwxOTkzLDE1NTksNDQsMA.jpg"), behance:BE("106066151/aaswada")},
-  {title:"Sri Vasathi logo", cat:"branding", cover:IMG("4b31ed106064497.Y3JvcCwxOTkzLDE1NTksNDQsMA.jpg"), behance:BE("106064497/Sri-Vasathi")},
-  {title:"Abhiruchi logo", cat:"branding", cover:IMG("cfe043106061959.Y3JvcCwxOTkzLDE1NTksNDQsMA.jpg"), behance:BE("106061959/Abhiruchi")},
-  {title:"RideOn logo", cat:"branding", cover:IMG("49d621105663871.Y3JvcCw5NTYsNzQ4LDIxLDA.jpg"), behance:BE("105663871/RideOn")},
-  {title:"International Auto Expo 2014 logo", cat:"branding", cover:IMG("22633185.54b1715c632e8.jpg"), behance:BE("22633185/Auto-Expo")},
-  {title:"Corporate brochure redesign", cat:"collateral", cover:IMG("5abc72231129375.Y3JvcCwxNDAwLDEwOTUsMCww.jpg"), behance:BE("231129375/Corporate-Brochure-Redesign")},
-  {title:"One City accordion brochure", cat:"collateral", cover:IMG("185511140156549.Y3JvcCw0NjU2LDM2NDIsNDAzLDA.jpg"), behance:BE("140156549/incor-onecity-accordion-brochure")},
-  {title:"One City coffee table book", cat:"collateral", cover:IMG("470c86140154737.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww.jpg"), behance:BE("140154737/incor-onecity-coffee-table-book")},
-  {title:"Indis One City project update", cat:"collateral", cover:IMG("d2768b137690441.Y3JvcCwxNjgzLDEzMTcsMCww.jpg"), behance:BE("137690441/indis-ONE-CITY")},
-  {title:"Indis PBEL City project update", cat:"collateral", cover:IMG("a39dac137690081.Y3JvcCwxNjgzLDEzMTcsMCww.jpg"), behance:BE("137690081/indis-PBEL-CITY")},
-  {title:"Indis VB City project update", cat:"collateral", cover:IMG("e87d3d137689829.Y3JvcCwxNjgzLDEzMTcsMCww.jpg"), behance:BE("137689829/indis-VB-CITY")},
-  {title:"A4 brochure, VB City", cat:"collateral", cover:IMG("705bc6137436735.Y3JvcCwyNjg0LDIxMDAsMTU5LDA.jpg"), behance:BE("137436735/A4-Brochure-(VB-CITY)")},
-  {title:"A4 brochure, PBEL City", cat:"collateral", cover:IMG("8ba29c137435003.Y3JvcCwzODM1LDMwMDAsMzMyLDA.jpg"), behance:BE("137435003/A4-Brochure-(PBEL-CITY)")},
-  {title:"Bifold brochure, PBEL City", cat:"collateral", cover:IMG("6fd9ae124656723.Y3JvcCwxMzQyLDEwNTAsMjksMA.jpg"), behance:BE("124656723/bifold-brochure-INDIS-PBEL-CITY")},
-  {title:"Runner posters", cat:"outdoor", cover:IMG("6005c4190763253.Y3JvcCw1ODMzLDQ1NjIsMCwxMTI2.jpg"), behance:BE("190763253/Runner-Posters")},
-  {title:"VB City newspaper ads", cat:"outdoor", cover:IMG("b88960137697095.Y3JvcCwzODM1LDMwMDAsMzMyLDA.jpg"), behance:BE("137697095/VB-CITY-(newspaper-Ads)")},
-  {title:"Nissan poster", cat:"outdoor", concept:true, cover:IMG("fa0d4f196063241.Y3JvcCwxMjc4LDEwMDAsNjAsMA.png"), behance:BE("196063241/Nissan-poster-PassionFake-Project")},
-  {title:"Vinsan juice poster", cat:"outdoor", concept:true, cover:IMG("23d4db196062537.Y3JvcCwxMjc4LDEwMDAsNjAsMA.png"), behance:BE("196062537/Vinsan-juice-Poster-Passionfake-Project")},
-  {title:"Burger King poster", cat:"outdoor", concept:true, cover:IMG("3595c7190966363.Y3JvcCwxMjc4LDEwMDAsNjAsMA.png"), behance:BE("190966363/Burger-King-PassionFake-project")},
-  {title:"Bengaluru Bulls social media creatives", cat:"social", cover:IMG("af435a143411027.Y3JvcCwxNDAwLDEwOTUsMCwxNjk0.png"), behance:BE("143411027/Bengaluru-Bulls-(Socail-media-creatives")},
-  {title:"Emailers and WhatsApp status", cat:"social", cover:IMG("5feac5149432423.Y3JvcCwxNDAwLDEwOTUsMCwzMjAx.jpg"), behance:BE("149432423/emailerwhatsapp-status")}
+  {title:"Zepto: quick shopping lists", cat:"ux", page:"zepto.html", concept:true, cover:IMG("133bbe254609365.Y3JvcCwxNjE2LDEyNjQsMCww"), behance:BE("254609365/Zepto-Quick-Shopping-Lists-UX-Design-Case-Study")},
+  {title:"Airbnb: personalised travel packages", cat:"ux", page:"airbnb.html", concept:true, cover:IMG("a9c56d253116207.Y3JvcCwxNjE2LDEyNjQsMCww"), behance:BE("253116207/Airbnb-Personalized-Travel-Packages-UX-Case-Study")},
+  {title:"Nykaa: curated vs personalised beauty bundles", cat:"ux", page:"nykaa.html", concept:true, cover:IMG("5d3ab7250642561.Y3JvcCwxMTAxLDg2MSwxNDksMA"), behance:BE("250642561/Curated-Vs-Personalised-Beauty-Bundles-at-Nykaa")},
+  {title:"Hospital admin dashboard", cat:"ux", page:"hospital-dashboard.html", concept:true, cover:IMG("7f7f69239337943.Y3JvcCwxNDAwLDEwOTUsMCww"), behance:BE("239337943/Hospital-Admin-Dashboard")},
+  {title:"Sports enthusiast communities app", cat:"ux", concept:true, cover:IMG("50f0af184831275.Y3JvcCwyODQ2LDIyMjYsMCww"), behance:BE("184831275/Sports-Enthusiast-Communities-App-Case-Study")},
+  {title:"User research: car rentals", cat:"ux", concept:true, cover:IMG("42180d213025233.Y3JvcCw1ODMzLDQ1NjIsMCww"), behance:BE("213025233/User-Research-(Car-Rentals)")},
+  {title:"Meenakshi Endocrine & Pediatric identity", cat:"branding", cover:IMG("64d6e7256131315.Y3JvcCwyNDI0LDE4OTYsMCww"), behance:BE("256131315/Meenakshi-Endocrine-Pediatric-Brand-Identity-System")},
+  {title:"Viva City logo", cat:"branding", cover:IMG("12dda7142552093.Y3JvcCwxNDAwLDEwOTUsMCw1Nzg"), behance:BE("142552093/VIVA-CITY-logo")},
+  {title:"D-Cross logo", cat:"branding", cover:IMG("5e5413106063323.Y3JvcCw5NTYsNzQ4LDIxLDA"), behance:BE("106063323/D-Cross")},
+  {title:"Indis visual identity manual", cat:"branding", cover:IMG("07913f143715801.Y3JvcCw4MDgsNjMyLDAsMA"), behance:BE("143715801/indis-(Visual-Identity-Manual)")},
+  {title:"Indis corporate", cat:"branding", cover:IMG("a20a56142560869.Y3JvcCw5NTgsNzUwLDIxLDA"), behance:BE("142560869/Indis-Corporate")},
+  {title:"VB City logo", cat:"branding", cover:IMG("6adef4142550473.Y3JvcCwxNDAwLDEwOTUsMCw1Nzg"), behance:BE("142550473/VB-CITY-logo")},
+  {title:"Aaswada logo", cat:"branding", cover:IMG("a447fe106066151.Y3JvcCwxOTkzLDE1NTksNDQsMA"), behance:BE("106066151/aaswada")},
+  {title:"Sri Vasathi logo", cat:"branding", cover:IMG("4b31ed106064497.Y3JvcCwxOTkzLDE1NTksNDQsMA"), behance:BE("106064497/Sri-Vasathi")},
+  {title:"Abhiruchi logo", cat:"branding", cover:IMG("cfe043106061959.Y3JvcCwxOTkzLDE1NTksNDQsMA"), behance:BE("106061959/Abhiruchi")},
+  {title:"RideOn logo", cat:"branding", cover:IMG("49d621105663871.Y3JvcCw5NTYsNzQ4LDIxLDA"), behance:BE("105663871/RideOn")},
+  {title:"International Auto Expo 2014 logo", cat:"branding", cover:IMG("22633185.54b1715c632e8"), behance:BE("22633185/Auto-Expo")},
+  {title:"Corporate brochure redesign", cat:"collateral", cover:IMG("5abc72231129375.Y3JvcCwxNDAwLDEwOTUsMCww"), behance:BE("231129375/Corporate-Brochure-Redesign")},
+  {title:"One City accordion brochure", cat:"collateral", cover:IMG("185511140156549.Y3JvcCw0NjU2LDM2NDIsNDAzLDA"), behance:BE("140156549/incor-onecity-accordion-brochure")},
+  {title:"One City coffee table book", cat:"collateral", cover:IMG("470c86140154737.Y3JvcCw1NzUzLDQ1MDAsMTEyNSww"), behance:BE("140154737/incor-onecity-coffee-table-book")},
+  {title:"Indis One City project update", cat:"collateral", cover:IMG("d2768b137690441.Y3JvcCwxNjgzLDEzMTcsMCww"), behance:BE("137690441/indis-ONE-CITY")},
+  {title:"Indis PBEL City project update", cat:"collateral", cover:IMG("a39dac137690081.Y3JvcCwxNjgzLDEzMTcsMCww"), behance:BE("137690081/indis-PBEL-CITY")},
+  {title:"Indis VB City project update", cat:"collateral", cover:IMG("e87d3d137689829.Y3JvcCwxNjgzLDEzMTcsMCww"), behance:BE("137689829/indis-VB-CITY")},
+  {title:"A4 brochure, VB City", cat:"collateral", cover:IMG("705bc6137436735.Y3JvcCwyNjg0LDIxMDAsMTU5LDA"), behance:BE("137436735/A4-Brochure-(VB-CITY)")},
+  {title:"A4 brochure, PBEL City", cat:"collateral", cover:IMG("8ba29c137435003.Y3JvcCwzODM1LDMwMDAsMzMyLDA"), behance:BE("137435003/A4-Brochure-(PBEL-CITY)")},
+  {title:"Bifold brochure, PBEL City", cat:"collateral", cover:IMG("6fd9ae124656723.Y3JvcCwxMzQyLDEwNTAsMjksMA"), behance:BE("124656723/bifold-brochure-INDIS-PBEL-CITY")},
+  {title:"Runner posters", cat:"outdoor", cover:IMG("6005c4190763253.Y3JvcCw1ODMzLDQ1NjIsMCwxMTI2"), behance:BE("190763253/Runner-Posters")},
+  {title:"VB City newspaper ads", cat:"outdoor", cover:IMG("b88960137697095.Y3JvcCwzODM1LDMwMDAsMzMyLDA"), behance:BE("137697095/VB-CITY-(newspaper-Ads)")},
+  {title:"Nissan poster", cat:"outdoor", concept:true, cover:IMG("fa0d4f196063241.Y3JvcCwxMjc4LDEwMDAsNjAsMA"), behance:BE("196063241/Nissan-poster-PassionFake-Project")},
+  {title:"Vinsan juice poster", cat:"outdoor", concept:true, cover:IMG("23d4db196062537.Y3JvcCwxMjc4LDEwMDAsNjAsMA"), behance:BE("196062537/Vinsan-juice-Poster-Passionfake-Project")},
+  {title:"Burger King poster", cat:"outdoor", concept:true, cover:IMG("3595c7190966363.Y3JvcCwxMjc4LDEwMDAsNjAsMA"), behance:BE("190966363/Burger-King-PassionFake-project")},
+  {title:"Bengaluru Bulls social media creatives", cat:"social", cover:IMG("af435a143411027.Y3JvcCwxNDAwLDEwOTUsMCwxNjk0"), behance:BE("143411027/Bengaluru-Bulls-(Socail-media-creatives")},
+  {title:"Emailers and WhatsApp status", cat:"social", cover:IMG("5feac5149432423.Y3JvcCwxNDAwLDEwOTUsMCwzMjAx"), behance:BE("149432423/emailerwhatsapp-status")}
+];
+const SKILLS = [
+  ["Design tools", true, ["Figma","Adobe Illustrator","Adobe Photoshop","Adobe InDesign","Adobe Lightroom","Microsoft PowerPoint"]],
+  ["Design disciplines", false, ["Brand identity","Logo design","Typography","Layout design","Print design","Outdoor media","Infographics","Presentation decks","White paper and proposal layout","Social media creatives","Email templates","Marketing collateral"]],
+  ["UX and product design", false, ["User research","Personas","User flows","Wireframing","Prototyping","Usability testing","Information architecture","Interaction design"]],
+  ["Soft skills", false, ["Cross-functional collaboration","Vendor management","Creative direction","Project prioritisation","Deadline management"]]
 ];
 const CATS = [["all","All"],["ux","Product"],["branding","Identity"],["collateral","Print"],["outdoor","Outdoor"],["social","Social"]];
 const LABEL = Object.fromEntries(CATS);
@@ -459,9 +408,12 @@ const ORDER = ["ux","branding","collateral","outdoor","social"];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const track = $("#track"), strip = $("#strip"), chips = $("#chips");
+const root = document.documentElement, grid = $("#grid"), chips = $("#chips");
 
-/* ---------- images with a fallback card ---------- */
+$("#skill-groups").innerHTML = SKILLS.map(([h, tools, items]) =>
+  `<div class="sg${tools ? " tools" : ""}"><h3>${esc(h)}</h3><ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+
+/* images: a plain card stands in if a cover fails to load */
 const media = (p, src, silent) => src
   ? `<img src="${esc(src)}" alt="${silent ? "" : esc(p.title)}" data-title="${esc(p.title)}" loading="lazy" decoding="async" data-fallback>`
   : `<span class="ph"><span>${esc(p.title)}</span></span>`;
@@ -475,47 +427,23 @@ document.addEventListener("error", e => {
   img.replaceWith(box);
 }, true);
 
-/* ---------- the work grid ---------- */
-let html = "";
-ORDER.forEach(cat => {
-  PROJECTS.map((p, i) => [p, i]).filter(([p]) => p.cat === cat).forEach(([p, i]) => {
-    const flags = (p.page ? `<span class="flag cs">Case study</span>` : "") + (p.concept ? `<span class="flag">Concept</span>` : "");
-    const cs = !!p.page, href = cs ? (PAGES_READY ? p.page : p.behance) : "";
-    const open = cs ? `<a class="card" href="${esc(href)}"${PAGES_READY ? "" : ` target="_blank" rel="noopener"`} data-i="${i}" data-cat="${cat}" title="${esc(p.title)}">` : `<button class="card" type="button" data-i="${i}" data-cat="${cat}" title="${esc(p.title)}">`;
-    const note = cs ? (PAGES_READY ? `${LABEL[cat]} · case study <span aria-hidden="true">&rarr;</span>` : `${LABEL[cat]} · on Behance <span aria-hidden="true">&#8599;</span>`) : `${LABEL[cat]} · view`;
-    html += `${open}
-      <span class="cover">${media(p, p.cover, true)}${flags ? `<span class="flags">${flags}</span>` : ""}</span>
-      <span class="meta"><span class="t">${esc(p.title)}</span><small>${note}</small></span>
-    ${cs ? "</a>" : "</button>"}`;
-  });
-});
-strip.innerHTML = html;
-
-/* pick the largest even card size that still shows every visible project without scrolling */
-const gridWrap = $("#grid-wrap");
-function fitGrid(){
-  if(matchMedia("(max-width:760px)").matches){ strip.style.removeProperty("--cw"); return; }
-  const n = strip.querySelectorAll(".card:not([hidden])").length; if(!n) return;
-  const W = gridWrap.clientWidth - 14, H = gridWrap.clientHeight - 16, CG = 16, RG = 12, MAX = 300, MIN = 100;
-  const META = 8 + Math.ceil(strip.querySelector(".card .meta")?.getBoundingClientRect().height || 52);
-  let cols = 1, cw = MIN;
-  for(let c = 1; c <= n; c++){
-    const w = (W - (c - 1) * CG) / c, rows = Math.ceil(n / c);
-    if(rows * (w * .75 + META) + (rows - 1) * RG <= H && w >= MIN){ cols = c; cw = Math.min(w, MAX); break; }
-    if(w < MIN){ break; }
-    cols = c; cw = w;
-  }
-  strip.style.setProperty("--cols", cols);
-  strip.style.setProperty("--cw", Math.floor(cw) + "px");
-}
-addEventListener("resize", fitGrid);
-if(document.fonts) document.fonts.ready.then(fitGrid);
-requestAnimationFrame(fitGrid);
+/* work grid */
+grid.innerHTML = ORDER.flatMap(cat => PROJECTS.map((p, i) => [p, i]).filter(([p]) => p.cat === cat)).map(([p, i]) => {
+  const flags = (p.page ? `<span class="flag cs">Case study</span>` : "") + (p.concept ? `<span class="flag">Concept</span>` : "");
+  const cs = !!p.page, href = cs ? (PAGES_READY ? p.page : p.behance) : "";
+  const note = cs ? (PAGES_READY ? `${LABEL[p.cat]} · case study &rarr;` : `${LABEL[p.cat]} · on Behance &#8599;`) : `${LABEL[p.cat]} · view`;
+  const inner = `<span class="cover">${media(p, p.cover, true)}${flags ? `<span class="flags">${flags}</span>` : ""}</span><span class="meta"><span class="t">${esc(p.title)}</span><small>${note}</small></span>`;
+  return cs
+    ? `<a class="card" href="${esc(href)}"${PAGES_READY ? "" : ` target="_blank" rel="noopener"`} data-i="${i}" data-cat="${p.cat}">${inner}</a>`
+    : `<button class="card" type="button" data-i="${i}" data-cat="${p.cat}">${inner}</button>`;
+}).join("");
 
 chips.innerHTML = CATS.map(([k, label]) => {
   const n = k === "all" ? PROJECTS.length : PROJECTS.filter(p => p.cat === k).length;
   return `<button class="chip" data-cat="${k}" aria-pressed="${k === "all"}">${label}<sup>${n}</sup></button>`;
 }).join("");
+
+let filter = "all", mode = "brands";
 const workIntro = $("#work-intro");
 function describe(){
   const n = filter === "all" ? PROJECTS.length : PROJECTS.filter(p => p.cat === filter).length;
@@ -523,43 +451,39 @@ function describe(){
     : mode === "brands" ? `All ${n} projects. Brand work first, product case studies last.`
     : `All ${n} projects. Product case studies first, then brand work.`;
 }
-
-let filter = "all";
-function setFilter(cat, jump){
-  if(cat !== filter){
-    filter = cat;
-    chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.cat === cat));
-    const apply = () => { strip.querySelectorAll(".card").forEach(el => el.hidden = !(cat === "all" || el.dataset.cat === cat)); fitGrid(); gridWrap.scrollTop = 0; };
-    if(reduce){ apply(); } else { strip.classList.add("fading"); setTimeout(() => { apply(); strip.classList.remove("fading"); }, 200); }
-  }
+function setFilter(cat){
+  if(cat === filter){ describe(); return; }
+  filter = cat;
+  chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.cat === cat));
+  const apply = () => grid.querySelectorAll(".card").forEach(el => el.hidden = !(cat === "all" || el.dataset.cat === cat));
+  if(reduce) apply(); else { grid.classList.add("fading"); setTimeout(() => { apply(); grid.classList.remove("fading"); }, 200); }
   describe();
-  if(jump) setTimeout(() => go($("#work"), true), reduce ? 0 : 220);
 }
 chips.addEventListener("click", e => {
   const c = e.target.closest(".chip"); if(!c) return;
-  const cat = c.dataset.cat;
-  if(cat !== "all") setMode(cat === "ux" ? "products" : "brands", true);
-  setFilter(cat);
+  if(c.dataset.cat !== "all") setMode(c.dataset.cat === "ux" ? "products" : "brands", true);
+  setFilter(c.dataset.cat);
 });
 
-/* ---------- brands (tea) / products (coffee) ---------- */
-const intro = $("#intro"), word = $("#word"), sw = $("#switch");
-let mode = "brands";
+/* brands (tea) / products (coffee): the cup drains, the page changes roast, the cup refills */
+const word = $("#word"), sw = $("#switch"), cup = $("#cup");
 function setMode(m, fromChip){
   if(m === mode) return;
   mode = m;
-  intro.dataset.mode = m;
-  strip.dataset.first = m;
-  sw.querySelectorAll("button").forEach(b => { const on = b.dataset.mode === m; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
-  intro.querySelectorAll("[data-b]").forEach(el => el.textContent = m === "brands" ? el.dataset.b : el.dataset.p);
-  intro.querySelectorAll(".side").forEach(el => el.hidden = el.dataset.side !== m);
-  if(reduce){ word.textContent = m; }
-  else {
-    word.classList.add("wipe");
-    setTimeout(() => { word.textContent = m; word.classList.remove("wipe"); }, 300);
+  if(!reduce){
+    /* keep the old drink in the cup until it has drained */
+    cup.style.setProperty("--cup-now", getComputedStyle(root).getPropertyValue("--liquid"));
+    cup.classList.remove("pour"); void cup.offsetWidth; cup.classList.add("pour");
+    setTimeout(() => cup.style.removeProperty("--cup-now"), 420);
   }
-  if(!fromChip) setFilter(m === "products" ? "ux" : "all");
-  else describe();
+  root.dataset.mode = m;
+  grid.dataset.first = m;
+  sw.querySelectorAll("button").forEach(b => { const on = b.dataset.mode === m; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll("[data-b]").forEach(el => el.textContent = m === "brands" ? el.dataset.b : el.dataset.p);
+  document.querySelectorAll(".side").forEach(el => el.hidden = el.dataset.side !== m);
+  if(reduce) word.textContent = m;
+  else { word.classList.add("out"); setTimeout(() => { word.textContent = m; word.classList.remove("out"); }, 250); }
+  if(!fromChip) setFilter(m === "products" ? "ux" : "all"); else describe();
 }
 describe();
 word.addEventListener("click", () => setMode(mode === "brands" ? "products" : "brands"));
@@ -571,93 +495,19 @@ sw.addEventListener("keydown", e => {
   setMode(m);
   sw.querySelector(`[data-mode="${m}"]`).focus();
 });
-intro.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => setFilter(b.dataset.jump, true)));
 
-/* ---------- one screen at a time ----------
-   A wheel flick, a trackpad swipe or a key press moves exactly one section.
-   Phones use the browser's own snap. */
-const panels = [...track.querySelectorAll(":scope > .panel")];
-const phone = matchMedia("(max-width:760px)");
-const maxX = () => track.scrollWidth - track.clientWidth;
-const posOf = el => Math.max(0, Math.min(maxX(), el.offsetLeft - (parseFloat(getComputedStyle(el).marginLeft) || 0)));
-const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-let idx = 0, busy = false, cool = false, lastWheel = 0, anim = 0;
-function nearest(){
-  const x = track.scrollLeft; let best = 0, d = Infinity;
-  panels.forEach((p, i) => { const dd = Math.abs(posOf(p) - x); if(dd < d){ d = dd; best = i; } });
-  return best;
-}
-function moveTo(x){
-  cancelAnimationFrame(anim);
-  const from = track.scrollLeft, to = Math.max(0, Math.min(maxX(), x));
-  if(phone.matches){ track.scrollTo({left:to, behavior:reduce ? "auto" : "smooth"}); return; }
-  if(reduce || Math.abs(to - from) < 1){ track.scrollLeft = to; busy = false; return; }
-  const dur = Math.min(1100, 700 + Math.abs(to - from) * .12), t0 = performance.now();
-  busy = true;
-  const step = now => {
-    const t = Math.min(1, (now - t0) / dur);
-    track.scrollLeft = from + (to - from) * ease(t);
-    if(t < 1) anim = requestAnimationFrame(step); else { busy = false; cool = true; }
-  };
-  anim = requestAnimationFrame(step);
-}
-function goTo(i){ idx = Math.max(0, Math.min(panels.length - 1, i)); moveTo(posOf(panels[idx])); }
-const current = () => busy ? idx : nearest();
+/* nav gets a line once the page moves */
+const nav = $("#nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), {passive:true});
 
-const canScroll = (el, dy) => el && (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0);
-track.addEventListener("wheel", e => {
-  if(e.ctrlKey || document.querySelector("dialog[open]")) return;
-  const vertical = Math.abs(e.deltaY) > Math.abs(e.deltaX);
-  if(vertical && canScroll(e.target.closest(".scrolly"), e.deltaY)) return;
-  e.preventDefault();
-  const d = vertical ? e.deltaY : e.deltaX, now = performance.now(), gap = now - lastWheel;
-  lastWheel = now;
-  if(busy) return;
-  if(cool){ if(gap < 180) return; cool = false; }
-  if(Math.abs(d) < 3) return;
-  goTo(current() + (d > 0 ? 1 : -1));
-}, {passive:false});
-
-const go = (el, focus) => {
-  if(focus){ if(!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1"); el.focus({preventScroll:true}); }
-  goTo(panels.indexOf(el));
-};
-track.addEventListener("focusin", e => {
-  const p = e.target.closest(".panel"), i = panels.indexOf(p);
-  if(i > -1 && !busy && Math.abs(posOf(p) - track.scrollLeft) > 2) goTo(i);
-});
-addEventListener("resize", () => { cancelAnimationFrame(anim); busy = false; track.scrollLeft = posOf(panels[idx]); });
-addEventListener("keydown", e => {
-  if(document.querySelector("dialog[open]") || e.altKey || e.ctrlKey || e.metaKey) return;
-  const onControl = e.target.closest && e.target.closest("button,a,input,textarea,select,[contenteditable]");
-  if(e.key === " " && onControl) return;
-  if((e.key.startsWith("Arrow") || e.key === "Home" || e.key === "End") && e.target.closest && e.target.closest(".switch,input,textarea,select")) return;
-  const next = {ArrowRight:1, ArrowDown:1, PageDown:1, ArrowLeft:-1, ArrowUp:-1, PageUp:-1, " ":e.shiftKey ? -1 : 1};
-  if(e.key === "Home"){ e.preventDefault(); goTo(0); }
-  else if(e.key === "End"){ e.preventDefault(); goTo(panels.length - 1); }
-  else if(e.key in next){ e.preventDefault(); goTo(current() + next[e.key]); }
-});
-
-document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(document.getElementById(b.dataset.go), true)));
-$("#home").addEventListener("click", e => { e.preventDefault(); go(intro, true); });
-$("#back").addEventListener("click", () => go(intro, true));
-const bar = $("#bar"), navBtns = [...document.querySelectorAll("[data-go]")];
-track.addEventListener("scroll", () => {
-  if(!busy) idx = nearest();
-  const m = maxX();
-  bar.style.width = (m ? track.scrollLeft / m * 100 : 0) + "%";
-  const mid = track.scrollLeft + track.clientWidth / 2;
-  navBtns.forEach(b => { const s = document.getElementById(b.dataset.go); b.setAttribute("aria-current", mid >= s.offsetLeft && mid < s.offsetLeft + s.offsetWidth); });
-}, {passive:true});
-
-/* ---------- gallery ---------- */
+/* gallery for projects without a case study */
 const dlg = $("#gal");
-strip.addEventListener("click", e => {
+grid.addEventListener("click", e => {
   const b = e.target.closest(".card"); if(!b || b.tagName === "A") return;
   const p = PROJECTS[+b.dataset.i];
   $("#gal-title").textContent = p.title;
   $("#gal-cat").textContent = LABEL[p.cat] + (p.concept ? " / Concept" : "");
-  $("#gal-body").innerHTML = [p.cover, ...(p.images || [])].filter(Boolean).map(src => `<div class="shot">${media(p, src)}</div>`).join("") || `<div class="shot">${media(p, "")}</div>`;
+  $("#gal-body").innerHTML = `<div class="shot">${media(p, p.cover)}</div>`;
   $("#gal-link").href = p.behance || BEHANCE;
   dlg.showModal();
 });
@@ -670,7 +520,7 @@ const waReady = () => { wa.href = "https://wa.me/" + ["9","1","90324","17589"].j
 ["pointerenter","focus","touchstart"].forEach(t => wa.addEventListener(t, waReady, {once:true, passive:true}));
 wa.addEventListener("click", waReady);
 
-/* Copy email */
+/* copy email */
 const copyBtn = $("#copy"), EMAIL = "kommula.ranadheer@gmail.com";
 copyBtn.addEventListener("click", async () => {
   let ok = false;
@@ -682,8 +532,6 @@ copyBtn.addEventListener("click", async () => {
   copyBtn.textContent = ok ? "Copied" : "Select the address above to copy";
   clearTimeout(copyBtn._t); copyBtn._t = setTimeout(() => copyBtn.textContent = "Copy email", 2400);
 });
-
-track.focus({preventScroll:true});
 }
 </script>
 </body>

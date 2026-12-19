@@ -1,10 +1,12 @@
 # Ranadheer Kommula, portfolio
 
-One-page portfolio site. It scrolls sideways, one screen per section: intro, background, work, about, experience, skills and contact.
+One-page portfolio site with a tea and coffee theme. The Brands/Products switch fills a small cup with tea or coffee, and the whole page shifts between chai and coffee tones.
 
-- `index.html` is the whole site: HTML, CSS and script in one file.
-- `covers/` holds the 33 project cover images from Behance.
+- `index.html`: the site (Draft 5, tea and coffee).
+- `tokens.css`: the design tokens. Every colour, size and timing on the page comes from here.
+- `DESIGN.md`: the design system: tokens, components and type.
+- `covers/`: the 33 project cover images from Behance.
+- `photo-cut.webp`: the About photo with its background removed. `photo.jpg` is the original.
+- `draft-4.html`: the previous draft (sideways scrolling, blue and yellow), kept for reference.
 
-This is Draft 4 ("tea and coffee"). To view it, open `index.html` in a browser. No build step is needed.
-
-To add or change a project, edit the `PROJECTS` list near the bottom of `index.html`.
+To view the site, open `index.html` in a browser. No build step is needed. To add or change a project, edit the `PROJECTS` list near the bottom of `index.html`.

@@ -1,0 +1,94 @@
+/* ============================================================
+   Tea and coffee design system, tokens
+   Three layers: primitive (raw values) -> semantic (purpose) -> component.
+   Pages use semantic and component tokens only, never the raw values.
+   The whole page switches with one attribute on <html>:
+   data-mode="brands" (tea) or data-mode="products" (coffee).
+   ============================================================ */
+
+/* Colour tokens are registered so the page can fade between tea and coffee */
+@property --surface      { syntax:"<color>"; inherits:true; initial-value:#FDFAF5; }
+@property --surface-2    { syntax:"<color>"; inherits:true; initial-value:#F8F0E3; }
+@property --brew-soft    { syntax:"<color>"; inherits:true; initial-value:#F1DDBB; }
+@property --brew         { syntax:"<color>"; inherits:true; initial-value:#D49A52; }
+@property --brew-strong  { syntax:"<color>"; inherits:true; initial-value:#94561F; }
+@property --brew-deep    { syntax:"<color>"; inherits:true; initial-value:#6B3D16; }
+
+:root{
+  /* ---------- 1. PRIMITIVE ---------- */
+  /* milk: the paper */
+  --milk-50:#FDFAF5;  --milk-100:#F8F0E3;  --milk-150:#FAF6F1;  --milk-200:#F2E9DE;
+  /* tea: masala chai, from milky to strong */
+  --tea-200:#F1DDBB;  --tea-400:#D49A52;  --tea-600:#94561F;  --tea-800:#6B3D16;  --tea-liquid:#C9843C;
+  /* coffee: from latte to espresso */
+  --coffee-200:#E2CFBD;  --coffee-400:#A07454;  --coffee-600:#6A4330;  --coffee-800:#3B2519;  --coffee-liquid:#4B2D1E;
+  /* ink: dark roast brown in place of black */
+  --ink-900:#2B1E16;  --ink-600:#6B5747;  --ink-400:#8C7766;
+
+  --font-round:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;
+
+  --size-12:12px; --size-14:14px; --size-15:15px; --size-17:17px;
+  --size-20:clamp(18px,1.6vw,21px);
+  --size-32:clamp(26px,2.8vw,36px);
+  --size-48:clamp(34px,4vw,54px);
+  --size-display:clamp(46px,6.4vw,100px);
+
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+  --space-6:32px; --space-7:48px; --space-8:72px; --space-9:clamp(64px,10vw,128px);
+
+  --radius-sm:10px; --radius-md:16px; --radius-lg:28px; --radius-pill:999px;
+
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-pour:cubic-bezier(.65,0,.35,1);
+  --dur-fast:.2s; --dur:.45s; --dur-slow:.9s;
+
+  /* ---------- 2. SEMANTIC (tea is the default) ---------- */
+  --surface:var(--milk-50);          /* page */
+  --surface-2:var(--milk-100);       /* bands and cards */
+  --brew-soft:var(--tea-200);        /* tints, highlights, knob */
+  --brew:var(--tea-400);             /* lines and marks */
+  --brew-strong:var(--tea-600);      /* accent text: 5.3:1 on milk */
+  --brew-deep:var(--tea-800);        /* deep bands, contact */
+  --liquid:var(--tea-liquid);        /* what is in the cup */
+
+  --text:var(--ink-900);
+  --text-muted:var(--ink-600);
+  --text-faint:var(--ink-400);
+  --text-on-deep:var(--milk-50);
+  --line:rgba(43,30,22,.12);
+  --focus:var(--brew-strong);
+
+  /* ---------- 3. COMPONENT ---------- */
+  --nav-bg:color-mix(in srgb,var(--surface) 88%,transparent);
+  --switch-border:var(--brew-strong);
+  --switch-knob:var(--brew-soft);
+  --chip-border:var(--line);
+  --chip-active-bg:var(--brew-deep);
+  --chip-active-text:var(--text-on-deep);
+  --card-radius:var(--radius-md);
+  --card-border:var(--line);
+  --card-hover-border:var(--brew);
+  --flag-bg:var(--brew-soft);
+  --band-bg:var(--surface-2);
+  --deep-bg:var(--brew-deep);
+  --photo-backdrop:var(--brew-soft);
+  --cup-liquid:var(--liquid);
+
+  transition:--surface var(--dur-slow) ease,--surface-2 var(--dur-slow) ease,--brew-soft var(--dur-slow) ease,
+             --brew var(--dur-slow) ease,--brew-strong var(--dur-slow) ease,--brew-deep var(--dur-slow) ease;
+}
+
+/* coffee: the same roles, darker roast */
+:root[data-mode="products"]{
+  --surface:var(--milk-150);
+  --surface-2:var(--milk-200);
+  --brew-soft:var(--coffee-200);
+  --brew:var(--coffee-400);
+  --brew-strong:var(--coffee-600);
+  --brew-deep:var(--coffee-800);
+  --liquid:var(--coffee-liquid);
+}
+
+@media (prefers-reduced-motion:reduce){
+  :root{transition:none}
+}
