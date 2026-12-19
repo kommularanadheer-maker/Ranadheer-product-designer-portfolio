@@ -1,6 +1,6 @@
 # Ranadheer Kommula, portfolio
 
-One-page portfolio site. The first screen shows the portrait through reeded glass on cobalt: the flutes breathe, a fast pointer smears them, and a clear lens follows the pointer or walks round the face when left alone. Cards are frosted glass.
+One-page portfolio site. The first screen shows the portrait through reeded glass on cobalt: the flutes breathe, a fast pointer smears them, and a clear lens follows the pointer or walks round the face when left alone. Cards are frosted glass. Type: Montserrat for headings, Space Grotesk for text.
 
 - `index.html`: the site (Draft 6, reeded glass). Styles and script are inside the file.
 - `photo-cut.webp`: the portrait with its background removed, used in the hero. `photo.jpg` is the original, used in About.
